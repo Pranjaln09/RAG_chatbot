@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  rag-chatbot:
+    build: ..
+    container_name: rag_chatbot
+    ports:
+      - "8501:8501"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      - rag_data:/workspace/data
+      - rag_vector_db:/workspace/vector_db/store
+      - rag_logs:/workspace/logs
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama_server
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    container_name: mlflow_server
+    ports:
+      - "5000:5000"
+    volumes:
+      - rag_logs:/mlflow
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri /mlflow/mlruns
+    restart: unless-stopped
+
+volumes:
+  rag_data:
+  rag_vector_db:
+  rag_logs:
+  ollama_models:

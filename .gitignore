@@ -1,0 +1,51 @@
+# Virtual environment
+env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Environment variables
+.env
+*.env
+
+# Logs and data
+*.log
+logs/
+
+# Model artifacts / vector stores
+vector_store/
+chroma_store/
+models_saved/
+*.pkl
+*.faiss
+
+# OS
+.DS_Store
+Thumbs.db
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Test cache
+.pytest_cache/
+.coverage
+htmlcov/
